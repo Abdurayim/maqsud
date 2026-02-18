@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameUz | User Profile</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --orange: #ff4500;
+            --gold:   #ffcc00;
+            --bg:     #0a0a0a;
+            --side:   #0f0f0f;
+            --panel:  #141414;
+            --green:  #00ff41;
+            --border: #1f1f1f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            background-image:
+                linear-gradient(rgba(255,69,0,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,69,0,0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            width: 255px;
+            background: var(--side);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            padding-bottom: 0;
+        }
+
+        .sidebar-logo {
+            padding: 22px 24px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            font-style: italic;
+            color: var(--gold);
+            letter-spacing: -1px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-section {
+            padding: 18px 24px 8px;
+            font-size: 0.62rem;
+            color: #333;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .side-btn {
+            background: none;
+            border: none;
+            border-left: 3px solid transparent;
+            color: #555;
+            padding: 12px 24px;
+            text-align: left;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.18s;
+            width: 100%;
+        }
+
+        .side-btn:hover {
+            background: #161616;
+            color: var(--orange);
+            border-left-color: var(--orange);
+        }
+
+        .side-btn.active {
+            background: #161616;
+            color: #eee;
+            border-left-color: var(--orange);
+        }
+
+        .side-btn.logout {
+            color: #6b2020;
+        }
+
+        .side-btn.logout:hover {
+            color: #ff4444;
+            border-left-color: #ff4444;
+            background: #160a0a;
+        }
+
+        .sidebar-spacer { flex: 1; }
+
+        .sidebar-bottom {
+            padding: 14px 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .exit-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid rgba(255,69,0,0.35);
+            color: var(--orange);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .exit-btn:hover {
+            background: var(--orange);
+            color: #000;
+        }
+
+        /* ── MAIN CONTENT ── */
+        .main-view {
+            flex-grow: 1;
+            padding: 50px 64px;
+            overflow-y: auto;
+            text-align: center;
+            background: radial-gradient(ellipse at top center, #181818 0%, #0a0a0a 65%);
+        }
+
+        /* ── PROFILE HEADER ── */
+        .profile-header {
+            margin-bottom: 42px;
+        }
+
+        .profile-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid var(--orange);
+            margin: 0 auto 18px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(255,69,0,0.18);
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .profile-circle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(255,69,0,0.35);
+        }
+
+        .profile-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-circle:hover::after {
+            content: "CHANGE PHOTO";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.78);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.62rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--orange);
+        }
+
+        #imageUpload { display: none; }
+
+        .username {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .user-email {
+            color: #444;
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .rank-label {
+            color: var(--orange);
+            font-size: 0.78rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        /* ── DATA GRID ── */
+        .data-grid {
+            max-width: 860px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            text-align: left;
+        }
+
+        .data-card {
+            background: var(--panel);
+            padding: 20px 22px;
+            border: 1px solid var(--border);
+            border-bottom: 3px solid #272727;
+            transition: all 0.22s;
+        }
+
+        .data-card:hover {
+            border-bottom-color: var(--orange);
+            background: #181818;
+            transform: translateY(-2px);
+        }
+
+        .label {
+            color: #3a3a3a;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ccc;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── SIDEBAR ── -->
+    <div class="sidebar">
+        <div class="sidebar-logo">GameUz</div>
+        <div class="sidebar-section">Tactical Menu</div>
+
+        <button class="side-btn active"  onclick="window.location.href='Account.html'">Overview</button>
+        <button class="side-btn"         onclick="window.location.href='security and privacy.html'">Privacy &amp; Security</button>
+        <button class="side-btn"         onclick="comingSoon()">Battle Log</button>
+        <button class="side-btn"         onclick="comingSoon()">Identity Tags</button>
+        <button class="side-btn"         onclick="comingSoon()">Store Credits</button>
+        <button class="side-btn"         onclick="comingSoon()">Donate</button>
+        <button class="side-btn"         onclick="comingSoon()">Change Account</button>
+
+        <div class="sidebar-spacer"></div>
+        <button class="side-btn logout"  onclick="handleLogout()">Log Out</button>
+
+        <div class="sidebar-bottom">
+            <button class="exit-btn" onclick="window.location.href='index.html'">← Exit to Lobby</button>
+        </div>
+    </div>
+
+    <!-- ── MAIN CONTENT ── -->
+    <div class="main-view">
+
+        <div class="profile-header">
+            <input type="file" id="imageUpload" accept="image/*">
+
+            <div class="profile-circle" id="uploadTrigger">
+                <img id="profileDisplay"
+                     src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><rect width='140' height='140' fill='%231a1a1a'/><circle cx='70' cy='54' r='26' fill='%23333'/><ellipse cx='70' cy='108' rx='44' ry='28' fill='%23333'/></svg>"
+                     alt="Avatar">
+            </div>
+
+            <h1 class="username" id="username-display">Loading...</h1>
+            <div class="user-email" id="email-display"></div>
+            <div class="rank-label">Newbie &nbsp;|&nbsp; Level 1</div>
+        </div>
+
+        <div class="data-grid">
+            <div class="data-card">
+                <div class="label">Account Created</div>
+                <div class="value" id="creation-date">—</div>
+            </div>
+            <div class="data-card">
+                <div class="label">Phone</div>
+                <div class="value" id="phone-display">—</div>
+            </div>
+            <div class="data-card">
+                <div class="label">Status</div>
+                <div class="value" style="color: var(--green);">● Online</div>
+            </div>
+            <div class="data-card">
+                <div class="label">Two-Factor Auth</div>
+                <div class="value">Enabled</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ── AUTH GUARD ──
+        // Redirect to login if no session exists
+        if (localStorage.getItem('gameuz_loggedIn') !== 'true' || !localStorage.getItem('gameuz_user')) {
+            window.location.href = 'Login.html';
+        }
+
+        const user = JSON.parse(localStorage.getItem('gameuz_user'));
+
+        // ── POPULATE USER DATA ──
+        document.getElementById('username-display').textContent = user.username || 'Unknown';
+        document.getElementById('email-display').textContent    = user.email    || '';
+        document.getElementById('creation-date').textContent    = user.createdAt || '—';
+        document.getElementById('phone-display').textContent    = user.phone && user.phone.trim() ? user.phone : 'Not set';
+
+        // ── LOAD SAVED PROFILE IMAGE ──
+        const savedImage = localStorage.getItem('gameuz_profile_image');
+        if (savedImage) {
+            document.getElementById('profileDisplay').src = savedImage;
+        }
+
+        // ── PROFILE IMAGE UPLOAD ──
+        document.getElementById('uploadTrigger').addEventListener('click', function () {
+            document.getElementById('imageUpload').click();
+        });
+
+        document.getElementById('imageUpload').addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            if (file.size > 2 * 1024 * 1024) {
+                alert('Image is too large. Please use an image under 2 MB.');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('profileDisplay').src = e.target.result;
+                // Persist so it survives page refresh
+                try {
+                    localStorage.setItem('gameuz_profile_image', e.target.result);
+                } catch (err) {
+                    // localStorage full (large images) – silently ignore; image still shows
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // ── LOGOUT ──
+        function handleLogout() {
+            localStorage.removeItem('gameuz_loggedIn');
+            window.location.href = 'index.html';
+        }
+
+        // ── COMING SOON PLACEHOLDER ──
+        function comingSoon() {
+            alert('Coming soon!');
+        }
+    </script>
+
+</body>
+</html>

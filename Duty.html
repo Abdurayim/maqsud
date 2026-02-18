@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>COD: BLACK OPS 2026</title>
+    <style>
+        /* BASE STYLES */
+        body {
+            margin: 0;
+            background-color: #0a0a0a; /* Dark gray, not pure black */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* TACTICAL ORANGE ACCENT */
+        :root {
+            --cod-orange: #ff4500;
+            --hud-green: #00ff41;
+        }
+
+        /* ANIMATED BACKGROUND GRID */
+        .grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(to right, #111 1px, transparent 1px),
+                linear-gradient(to bottom, #111 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+
+        /* HUD HEADER */
+        header {
+            padding: 100px 50px;
+            background: linear-gradient(45deg, #1a1a1a, #000);
+            border-bottom: 5px solid var(--cod-orange);
+            text-align: center;
+            position: relative;
+        }
+
+        .hud-bracket {
+            display: inline-block;
+            border: 2px solid var(--cod-orange);
+            padding: 20px 60px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            font-weight: 900;
+        }
+
+        .status-text {
+            color: var(--cod-orange);
+            letter-spacing: 10px;
+            font-weight: bold;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0.3; } }
+
+        /* CONTENT SECTIONS */
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .feature-box {
+            background: #151515;
+            border-left: 10px solid var(--cod-orange);
+            padding: 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .feature-box:hover {
+            background: #1c1c1c;
+            transform: translateX(10px);
+        }
+
+        .btn {
+            background: var(--cod-orange);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 5px 5px 0px #000;
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        /* TACTICAL MAP SELECTOR */
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .map-card {
+            height: 200px;
+            background: #222;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .map-card::before {
+            content: "SECURED";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.7rem;
+            color: var(--hud-green);
+            border: 1px solid var(--hud-green);
+            padding: 2px 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid"></div>
+
+    <header>
+        <div class="hud-bracket">
+            <div class="status-text">SYSTEM ONLINE: v6.0.2</div>
+            <h1>BLACK OPS <span style="color: var(--cod-orange);">2026</span></h1>
+            <p>TACTICAL ESPIONAGE & GLOBAL CONFLICT</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 style="border-bottom: 2px solid #333; padding-bottom: 10px;">OPERATIONS</h2>
+        
+        <div class="feature-box">
+            <div>
+                <h3 style="margin: 0; font-size: 1.8rem;">WARZONE: PROJECT NOVA</h3>
+                <p style="color: #888;">Drop into the new 2026 urban landscape. 150 players, 1 survivor.</p>
+            </div>
+            <button class="btn">Deploy</button>
+        </div>
+
+        <div class="feature-box">
+            <div>
+                <h3 style="margin: 0; font-size: 1.8rem;">ZOMBIES: ETHER WAVE</h3>
+                <p style="color: #888;">Round-based survival in a neon-lit Tokyo research facility.</p>
+            </div>
+            <button class="btn" style="background: #8e44ad;">Enter</button>
+        </div>
+
+        <h2 style="margin-top: 60px;">MAP ROTATION</h2>
+        <div class="map-grid">
+            <div class="map-card" style="border-bottom: 4px solid var(--cod-orange);">NUKETOWN '26</div>
+            <div class="map-card" style="border-bottom: 4px solid var(--hud-green);">RAID: REDUX</div>
+            <div class="map-card" style="border-bottom: 4px solid #3498db;">CARGO PORT</div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 50px; background: #000; font-size: 0.8rem; color: #444;">
+        &copy; 2026 ACTIVISION FAN PORTAL. ALL SYSTEMS NOMINAL.
+    </footer>
+
+</body>
+</html>

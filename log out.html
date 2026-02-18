@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameUz - Logging Out</title>
+</head>
+<body>
+    <script>
+        // Clear the login session and return to home
+        localStorage.removeItem('gameuz_loggedIn');
+        window.location.replace('index.html');
+    </script>
+</body>
+</html>
